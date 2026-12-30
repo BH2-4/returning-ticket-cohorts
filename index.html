@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>复购分析 · 首购之后，谁又回来？</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="topbar">
+  <div class="top-inner">
+    <a class="wordmark" href="#top" aria-label="复购分析，返回顶部"><span class="mark" aria-hidden="true"><i></i><i></i><i></i></span><span>复购分析</span></a>
+    <span class="top-index">销售看板&nbsp;&nbsp; / &nbsp;&nbsp;本地虚构样本</span>
+  </div>
+</header>
+<main id="top" class="page">
+  <section class="intro">
+    <div class="intro-copy">
+      <div class="overline">销售分析 · 新客回访</div>
+      <h1>首购之后，<em>谁又回来？</em></h1>
+      <p class="intro-dek">按第一次购买分组。比较首购后经过相同时间的两批新客，再从任一数字回到客户和票据。</p>
+    </div>
+  </section>
+
+  <section class="filterbar" aria-label="样本与首购月份筛选">
+    <div class="filter-group dataset-group"><label for="dataset-select">输入样本</label><select id="dataset-select"></select></div>
+    <span class="filter-separator" aria-hidden="true"></span>
+    <div class="filter-group"><label for="from-month">首购月份</label><div class="range-select"><select id="from-month" aria-label="首购开始月份"></select><span>至</span><select id="to-month" aria-label="首购结束月份"></select></div></div>
+    <div class="cutoff"><span class="cutoff-dot"></span><span><small>观察截止</small><b id="cutoff-label">—</b></span></div>
+    <div class="sample-actions" id="sample-actions" hidden>
+      <button class="text-action" id="add-ticket" type="button">＋ 加一张 A05</button>
+      <button class="text-action" id="move-first" type="button">把 C01 首购前移</button>
+      <button class="text-action muted" id="reset-sample" type="button">重置样例</button>
+    </div>
+  </section>
+  <div class="statusline" aria-live="polite"><span id="dataset-summary">—</span><span id="message">按首购月计算，之后可筛显示范围。</span></div>
+
+  <section class="comparison" aria-labelledby="compare-title">
+    <div class="compare-head">
+      <div class="compare-heading">
+        <div class="section-index">01 <span>/</span> 客群对比</div>
+        <h2 id="compare-title">两批新客，放在相同观察期比较。</h2>
+        <p>在矩阵选择两批新客，再看他们首购后第几个月的复购率差异。</p>
+      </div>
+      <div class="age-control"><span>比较首购后的第几个月</span><div id="age-tabs" class="age-tabs" role="tablist" aria-label="选择比较月份"></div></div>
+    </div>
+    <div class="compare-body">
+      <div class="curve-stage">
+        <div class="curve-title"><span>两批新客后续每月的复购率</span><span class="curve-note">实线：第一批　/　虚线：第二批</span></div>
+        <div class="chart-frame"><svg id="curve-chart" role="img" aria-label="所选两批新客的复购率曲线"></svg></div>
+        <div class="curve-legend" id="curve-legend"></div>
+      </div>
+      <div class="delta-block" id="delta-block"></div>
+    </div>
+    <div class="compare-readout" id="compare-readout"></div>
+  </section>
+
+  <section class="matrix-section" aria-labelledby="matrix-title">
+    <div class="section-heading">
+      <div><div class="section-index">02 <span>/</span> 复购矩阵</div><h2 id="matrix-title">每一行一批新客，横向看之后几个月。</h2><p>同一列是相同观察期；点一格可回查客户和票据。</p></div>
+      <div class="matrix-key"><span><i class="key-swatch filled"></i>有复购</span><span><i class="key-swatch zero"></i>完整 · 零复购</span><span><i class="key-swatch pending"></i>未观察完</span></div>
+    </div>
+    <div class="matrix-scroll"><table id="cohort-table" aria-label="首购月份复购率矩阵"><thead id="table-head"></thead><tbody id="table-body"></tbody></table></div>
+    <div class="matrix-foot"><span><b id="matrix-count">—</b> 批新客</span><span>每格：复购率　·　复购客户 / 首购客户　·　复购票数</span><span>紫阶表示复购率高低；未成熟月份不当作 0。</span></div>
+  </section>
+
+  <section class="drilldown" aria-labelledby="detail-title">
+    <div class="detail-heading">
+      <div><div class="section-index">03 <span>/</span> 客户与票据</div><h2 id="detail-title">从一格数字，落回原始订单。</h2><p>明细由上方选中的格子直接计算；每位客户在同一月只计一次，票据按编号去重。</p></div>
+      <div class="detail-location" id="detail-location">—</div>
+    </div>
+    <div class="detail-content" id="detail-content"></div>
+  </section>
+
+  <section class="methodline"><span class="method-stamp">怎么算</span><p><b>首购</b>＝完整输入中客户最早的有效订单月份。<b>次月</b>＝首购月之后的第一个日历月；之后月份按相同间隔顺延。<b>复购率</b>＝该月有至少一张订单的去重客户数 ÷ 这批新客人数。未走完的日历月标为未观察完，不视作零复购。数字只描述样本差异，不解释原因。</p></section>
+  <footer class="footer"><span>复购分析&nbsp; · &nbsp;离线销售样稿</span><span>不访问网络&nbsp; / &nbsp;仅含虚构输入</span></footer>
+</main>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script src="data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
